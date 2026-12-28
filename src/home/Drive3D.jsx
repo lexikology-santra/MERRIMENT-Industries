@@ -138,6 +138,7 @@ function build(canvas, progress) {
   const chrome = mat({ color: 0xd7dade, roughness: 0.18, metalness: 1 });
   const glass = mat({ color: 0x0c1a20, roughness: 0.03, metalness: 0.9, envMapIntensity: 1.8 });
 
+  const arch = mat({ color: 0x111312, roughness: 0.65, side: THREE.DoubleSide });
   const truck = new THREE.Group();
   const body = new THREE.Group(); // sprung mass
   truck.add(body);
@@ -230,7 +231,7 @@ function build(canvas, progress) {
       const a = (i / 8) * Math.PI * 2;
       add(spin, new THREE.CylinderGeometry(0.055, 0.055, 0.34, 16), black, Math.cos(a) * 0.22, Math.sin(a) * 0.22, 0).rotation.x = Math.PI / 2;
     }
-    add(body, new THREE.CylinderGeometry(0.74, 0.74, 0.46, 32, 1, true, -Math.PI / 2, Math.PI), black, x, 0.64, z).rotation.x = Math.PI / 2;
+    add(body, new THREE.CylinderGeometry(0.74, 0.74, 0.46, 32, 1, true, Math.PI / 2, Math.PI), arch, x, 0.64, z).rotation.x = Math.PI / 2;
     truck.add(hub);
     wheels.push({ hub, spin, x, z });
   }));
