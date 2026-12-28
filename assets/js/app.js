@@ -1,16 +1,94 @@
 /* Merriment Industries — views and routing.
    Routes are plain hash tokens: #products, #products-pulses, #product-kabuli-chickpeas, #logistics-documents … */
-(function () {
-  "use strict";
+import { CATEGORIES, PRODUCTS, STATUS, OFFERS, CERTS, LAB_TESTS, INCOTERMS, INCO_COLS, DOCUMENTS, PAYMENT_TERMS, LANES, OFFICES, TIMELINE, LEADERS, INSIGHTS, FAQ, JOBS } from './data.js';
+import worldAtlas from 'world-atlas/countries-110m.json';
+import { feature } from 'topojson-client';
+import { geoNaturalEarth1, geoPath } from 'd3-geo';
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const PRODUCT_IMAGES = {
+    "basmati-1121": "/images/products/1121-basmati-rice.webp",
+    "pusa-1509": "/images/products/1509-basmati-rice.webp",
+    "ir64-parboiled": "/images/products/ir64-parboiled-rice.webp",
+    "milling-wheat": "/images/products/milling-wheat.webp",
+    "yellow-maize": "/images/products/yellow-maize.webp",
+    "kabuli-chickpeas": "/images/products/kabuli-chickpeas.webp",
+    "red-lentils": "/images/products/red-lentils.webp",
+    "toor-dal": "/images/products/toor-dal-pigeon-peas.webp",
+    "green-mung": "/images/products/green-mung-beans.webp",
+    "turmeric-fingers": "/images/products/turmeric-fingers.webp",
+    "cumin-seed": "/images/products/cumin-seed.webp",
+    "red-chilli-teja": "/images/products/red-chilli-teja-s17.webp",
+    "black-pepper": "/images/products/black-pepper.webp",
+    "green-cardamom": "/images/products/green-cardamom.webp",
+    "coriander-seed": "/images/products/coriander-seed.webp",
+    "hulled-sesame": "/images/products/hulled-sesame-seed.webp",
+    "natural-sesame": "/images/products/natural-sesame-seed.webp",
+    "groundnut-kernels": "/images/products/groundnut-kernels.webp",
+    "yellow-mustard": "/images/products/mustard-seed.webp",
+    "red-onion": "/images/products/red-onion.webp",
+    "thompson-grapes": "/images/products/thompson-seedless-grapes.webp",
+    "pomegranate-bhagwa": "/images/products/pomegranate-bhagwa.webp",
+    "cavendish-banana": "/images/products/cavendish-banana.webp",
+    "alphonso-mango": "/images/products/alphonso-mango.webp",
+    "assam-ctc": "/images/products/assam-ctc-tea.webp",
+    "darjeeling-orthodox": "/images/products/darjeeling-orthodox-tea.webp",
+    "robusta-cherry": "/images/products/robusta-cherry-ab-green-coffee.webp",
+    "arabica-plantation": "/images/products/arabica-plantation-a-washed.webp",
+  };
   const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
   const MONTHS_LONG = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
   const catOf = (id) => CATEGORIES.find((c) => c.id === id);
   const fmtDate = (d) => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+  const DESTINATION_COUNTRY_IDS = new Set([
+    784, 682, 512, 414, 634, // Middle East
+    528, 826, 276, 56, 724, // Europe & UK
+    458, 702, 704, 360, // South-East Asia
+    566, 404, 710, 818, // Africa
+    840, 124, 36 // Americas & Australia
+  ]);
+  const worldCountries = feature(worldAtlas, worldAtlas.objects.countries).features
+    .filter((country) => Number(country.id) !== 10);
+  const mapProjection = geoNaturalEarth1().fitExtent(
+    [[12, 10], [988, 350]],
+    { type: "FeatureCollection", features: worldCountries }
+  );
+  const mapPath = geoPath(mapProjection);
+  const worldMapPaths = worldCountries.map((country) => {
+    const id = Number(country.id);
+    const kind = id === 356
+      ? "market-map__country--origin"
+      : DESTINATION_COUNTRY_IDS.has(id) ? "market-map__country--market" : "";
+    const path = mapPath(country);
+    return path ? `<path class="market-map__country${kind ? ` ${kind}` : ""}" d="${path}"/>` : "";
+  }).join("");
+  const singaporePoint = mapProjection([103.8198, 1.3521]);
+  const marketMapMarkers = `
+    <circle class="market-map__marker market-map__marker--singapore" cx="${singaporePoint[0]}" cy="${singaporePoint[1]}" r="4"/>`;
+
+  const homeMarketMap = () => `
+    <section class="sec sec-alt market-reach">
+      <div class="wrap market-reach__grid">
+        <div class="market-reach__intro">
+          <span class="eyebrow">Global supply network</span>
+          <h2>Supplying Indian agro products across global markets.</h2>
+          <p>From India to trade lanes across the Middle East, Europe, Africa, Asia and the Americas.</p>
+          <div class="market-reach__legend" aria-label="Map legend">
+            <span><i class="market-reach__swatch market-reach__swatch--origin"></i>India · origin</span>
+            <span><i class="market-reach__swatch market-reach__swatch--market"></i>Listed destination markets</span>
+          </div>
+        </div>
+        <div class="market-reach__map" role="img" aria-label="World map highlighting India and the destinations listed in Merriment Industries’ trade lanes">
+          <svg viewBox="0 0 1000 360" aria-hidden="true" focusable="false">
+            <g>${worldMapPaths}${marketMapMarkers}</g>
+          </svg>
+        </div>
+      </div>
+    </section>`;
 
   /* ---------- Icons ---------- */
   const I = {
@@ -54,9 +132,7 @@
   const saveEnquiry = () => { store.set("mi-enquiry", enquiry); updateBasket(); };
   function updateBasket() {
     const n = Object.keys(enquiry).length;
-    const el = $("#basketCount");
-    el.textContent = n; el.hidden = n === 0;
-    $(".basket").setAttribute("aria-label", `Enquiry list, ${n} product${n === 1 ? "" : "s"}`);
+    window.dispatchEvent(new CustomEvent("mi:enquiry-change", { detail: { count: n } }));
   }
   function toggleEnquiry(id) {
     const p = byId(id);
@@ -234,6 +310,7 @@
       <div class="posts">${INSIGHTS.slice(0, 3).map(postCard).join("")}</div>
       <div style="margin-top:24px"><a class="link" href="#insights">All insights ${I.arrow}</a></div>
     </div></section>
+    ${homeMarketMap()}
     ${ctaBand()}`;
   };
 
@@ -319,11 +396,16 @@
       </table></div>`;
     } else {
       res.innerHTML = `<div class="pgrid">${list.map((p) => `
-        <article class="pcard">
-          <div class="pcard-top"><span class="glyph">${CAT_ICON[p.cat]}</span>${chip(p.status)}</div>
+        <article class="pcard pcard-photo-card">
+          <div class="pcard-image">
+            <img src="${PRODUCT_IMAGES[p.id]}" alt="Product photograph of ${esc(p.name)}" loading="lazy" decoding="async">
+            ${chip(p.status)}
+            <div class="pcard-caption">
+              <h3><a href="#product-${p.id}">${esc(p.name)}</a></h3>
+              <p class="variant">${esc(p.variant)}</p>
+            </div>
+          </div>
           <div class="pcard-body">
-            <h3><a href="#product-${p.id}">${esc(p.name)}</a></h3>
-            <p class="variant">${esc(p.variant)}</p>
             <dl class="kv">
               <dt>Origin</dt><dd>${esc(p.origin.split(",")[0])}</dd>
               <dt>HS code</dt><dd class="mono">${p.hs}</dd>
@@ -804,77 +886,85 @@
     ${phero("<span>Not found</span>", "", "This page doesn't exist", "The link may be out of date. Use the menu, or go to the product catalogue.")}
     <section class="sec-tight"><div class="wrap"><a class="btn btn-primary" href="#products">Go to the catalogue</a></div></section>`;
 
-  /* ---------- Router ---------- */
-  const TITLES = { home: "Agricultural import & export", products: "Product catalogue", quality: "Quality & certifications", logistics: "Logistics & trade terms", sustainability: "Sustainability", about: "Company", insights: "Market insights", careers: "Careers", contact: "Request a quote", legal: "Legal" };
+const TITLES = { home: "Agricultural import & export", products: "Product catalogue", quality: "Quality & certifications", logistics: "Logistics & trade terms", sustainability: "Sustainability", about: "Company", insights: "Market insights", careers: "Careers", contact: "Request a quote", legal: "Legal" };
 
-  function route() {
-    const raw = decodeURIComponent(location.hash.replace(/^#/, "")) || "home";
-    let name, sub;
-    if (raw.startsWith("product-")) { name = "product"; sub = raw.slice(8); }
-    else { const i = raw.indexOf("-"); name = i < 0 ? raw : raw.slice(0, i); sub = i < 0 ? "" : raw.slice(i + 1); }
-    if (name === "main") return;
-    const view = views[name] || views.notfound;
-    const main = $("#main");
-    main.innerHTML = view(sub);
-    const p = name === "product" ? byId(sub) : null;
-    document.title = `${p ? p.name : TITLES[name] || "Not found"} · Merriment Industries`;
+export function renderPage(name, sub = "") {
+  const view = views[name] || views.notfound;
+  return view(sub);
+}
 
-    const navNames = name === "product" ? ["products"] : name === "careers" ? ["about", "careers"] : [name];
-    $$("[data-route]").forEach((a) => {
-      if (navNames.includes(a.dataset.route)) a.setAttribute("aria-current", "page");
-      else a.removeAttribute("aria-current");
-    });
-    closeMenu();
+export function bindPage(name, sub = "") {
+  const p = name === "product" ? byId(sub) : null;
+  document.title = `${p ? p.name : TITLES[name] || "Not found"} · Merriment Industries`;
+  if (name === "products") bindProducts();
+  if (name === "contact") bindContact();
+  const main = $("#main");
+  $$(`[data-add]`, main).forEach((button) => {
+    syncAddBtn(button);
+    button.addEventListener("click", () => toggleEnquiry(button.dataset.add));
+  });
+  const target = sub && document.getElementById("sec-" + sub);
+  if (target) requestAnimationFrame(() => window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 90 }));
+  else window.scrollTo({ top: 0 });
+}
 
-    if (name === "products") bindProducts();
-    if (name === "contact") bindContact();
-    $$("[data-add]", main).forEach((b) => { syncAddBtn(b); b.addEventListener("click", () => toggleEnquiry(b.dataset.add)); });
+export function getEnquiryCount() {
+  return Object.keys(enquiry).length;
+}
 
-    const target = sub && document.getElementById("sec-" + sub);
-    if (target) requestAnimationFrame(() => window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 90 }));
-    else window.scrollTo({ top: 0 });
+export function showToast(message) {
+  toast(message);
+}
+
+export function handleNewsletterSubmit(event) {
+  event.preventDefault();
+  const input = event.currentTarget.querySelector("#newsEmail");
+  const value = input.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    toast("Enter a valid work email to subscribe");
+    input.focus();
+    return;
   }
+  input.value = "";
+  toast(`Subscribed ${value} to market briefings`);
+}
 
-  /* ---------- Global handlers ---------- */
-  function closeMenu() { $("#mnav").hidden = true; $("#menuBtn").setAttribute("aria-expanded", "false"); }
-  $("#menuBtn").addEventListener("click", () => {
-    const open = $("#mnav").hidden;
-    $("#mnav").hidden = !open; $("#menuBtn").setAttribute("aria-expanded", String(open));
-  });
-  document.addEventListener("click", (e) => {
-    const row = e.target.closest("tr[data-href]");
-    if (row) { location.hash = row.dataset.href; return; }
-    const c = e.target.closest("[data-copy]");
-    if (c) {
-      const text = c.dataset.copy;
-      const done = () => toast(`Copied ${text}`);
-      try { navigator.clipboard.writeText(text).then(done, () => toast(text)); } catch (err) { toast(text); }
-    }
-  });
-  document.addEventListener("keydown", (e) => {
-    const row = e.target.closest && e.target.closest("tr[data-href]");
-    if (row && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); location.hash = row.dataset.href; }
-    if (e.key === "Escape") closeMenu();
-  });
-  $("#newsForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const v = $("#newsEmail").value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { toast("Enter a valid work email to subscribe"); $("#newsEmail").focus(); return; }
-    $("#newsEmail").value = ""; toast(`Subscribed ${v} to market briefings`);
-  });
+function deskStatus() {
+  const now = new Date();
+  const ist = new Date(now.getTime() + (now.getTimezoneOffset() + 330) * 60000);
+  const h = ist.getHours() + ist.getMinutes() / 60, d = ist.getDay();
+  const open = d !== 0 && h >= 9 && h < 19;
+  const hh = String(ist.getHours()).padStart(2, "0"), mm = String(ist.getMinutes()).padStart(2, "0");
+  const status = $("#deskStatus");
+  if (!status) return;
+  status.textContent = `Trade desk ${open ? "open" : "closed"} · Mumbai ${hh}:${mm} IST`;
+  const dot = $(".util .live-dot");
+  if (dot) dot.style.opacity = open ? 1 : .35;
+}
 
-  function deskStatus() {
-    const now = new Date();
-    const ist = new Date(now.getTime() + (now.getTimezoneOffset() + 330) * 60000);
-    const h = ist.getHours() + ist.getMinutes() / 60, d = ist.getDay();
-    const open = d !== 0 && h >= 9 && h < 19;
-    const hh = String(ist.getHours()).padStart(2, "0"), mm = String(ist.getMinutes()).padStart(2, "0");
-    $("#deskStatus").textContent = `Trade desk ${open ? "open" : "closed"} · Mumbai ${hh}:${mm} IST`;
-    $(".util .live-dot").style.opacity = open ? 1 : .35;
-  }
-
-  window.addEventListener("hashchange", route);
+export function initializeLegacyBehaviors() {
   updateBasket();
-  deskStatus(); setInterval(deskStatus, 30000);
-  route();
-})();
+  deskStatus();
+  const timer = setInterval(deskStatus, 30000);
+  const clickHandler = (event) => {
+    const row = event.target.closest("tr[data-href]");
+    if (row) { location.hash = row.dataset.href; return; }
+    const copyButton = event.target.closest("[data-copy]");
+    if (!copyButton) return;
+    const value = copyButton.dataset.copy;
+    try { navigator.clipboard.writeText(value).then(() => toast(`Copied ${value}`), () => toast(value)); }
+    catch (error) { toast(value); }
+  };
+  const keyHandler = (event) => {
+    const row = event.target.closest && event.target.closest("tr[data-href]");
+    if (row && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); location.hash = row.dataset.href; }
+  };
+  document.addEventListener("click", clickHandler);
+  document.addEventListener("keydown", keyHandler);
+  return () => {
+    clearInterval(timer);
+    document.removeEventListener("click", clickHandler);
+    document.removeEventListener("keydown", keyHandler);
+  };
+}
+

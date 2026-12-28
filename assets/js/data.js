@@ -2,7 +2,7 @@
    All figures are sample content for the website build and should be replaced
    with verified company data before launch. */
 
-const CATEGORIES = [
+export const CATEGORIES = [
   { id: "grains", name: "Grains & Cereals", short: "Grains", code: "GRN",
     blurb: "Basmati and non-basmati rice, milling wheat and feed maize, in bulk or private-label retail packs." },
   { id: "pulses", name: "Pulses & Lentils", short: "Pulses", code: "PUL",
@@ -18,7 +18,7 @@ const CATEGORIES = [
 ];
 
 /* avail: Jan–Dec. 0 = not offered, 1 = available, 2 = new crop / peak */
-const PRODUCTS = [
+export const PRODUCTS = [
   // ---------- Grains ----------
   { id: "basmati-1121", cat: "grains", name: "1121 Basmati Rice", variant: "Steam & Sella",
     origin: "Punjab & Haryana, India", hs: "1006.30", status: "available",
@@ -284,7 +284,7 @@ const PRODUCTS = [
     avail: [2,2,2,1,1,1,0,0,0,0,1,2] }
 ];
 
-const STATUS = {
+export const STATUS = {
   "available": { label: "Available", tone: "ok" },
   "new-crop":  { label: "New crop", tone: "new" },
   "limited":   { label: "Limited", tone: "warn" },
@@ -292,7 +292,7 @@ const STATUS = {
 };
 
 /* Indicative offer sheet shown in the home hero. */
-const OFFERS = [
+export const OFFERS = [
   { p: "basmati-1121", lot: "MI-GRN-26-1104", qty: 450, ship: "Nov 2026", inc: "CIF Jebel Ali" },
   { p: "kabuli-chickpeas", lot: "MI-PUL-26-1088", qty: 300, ship: "Nov 2026", inc: "FOB Nhava Sheva" },
   { p: "hulled-sesame", lot: "MI-OIL-26-1071", qty: 180, ship: "Dec 2026", inc: "CFR Rotterdam" },
@@ -300,7 +300,7 @@ const OFFERS = [
   { p: "red-onion", lot: "MI-FRS-26-1112", qty: 290, ship: "Weekly", inc: "CFR Port Klang" }
 ];
 
-const CERTS = [
+export const CERTS = [
   { name: "ISO 22000:2018", body: "Food safety management", scope: "Processing units, Indore & Mundra" },
   { name: "FSSC 22000", body: "GFSI-benchmarked food safety", scope: "Spice and sesame lines" },
   { name: "BRCGS Food Safety", body: "Grade AA", scope: "Rice and sesame packing" },
@@ -315,7 +315,7 @@ const CERTS = [
   { name: "Spices Board & FSSAI", body: "Indian regulatory licences", scope: "Spice exports and food handling" }
 ];
 
-const LAB_TESTS = [
+export const LAB_TESTS = [
   ["Physical", "Moisture, foreign matter, broken and damaged grains, grain length, count per ounce, purity"],
   ["Mycotoxins", "Aflatoxin B1 and total, ochratoxin A, by HPLC"],
   ["Pesticide residues", "Multi-residue screen of 400+ molecules against EU, US and Codex MRLs (LC-MS/MS, GC-MS/MS)"],
@@ -325,7 +325,7 @@ const LAB_TESTS = [
   ["Quality markers", "Curcumin, volatile oil, ASTA colour, piperine, protein, oil content, Brix"]
 ];
 
-const INCOTERMS = [
+export const INCOTERMS = [
   { code: "FOB", name: "Free On Board", note: "Named port of loading. Buyer books freight. Most common for buyers with their own forwarder.",
     r: ["S", "S", "B", "B", "B", "B"] },
   { code: "CFR", name: "Cost and Freight", note: "Named port of destination. We book the vessel; risk passes when goods are loaded.",
@@ -335,9 +335,9 @@ const INCOTERMS = [
   { code: "DAP", name: "Delivered at Place", note: "Delivered to your warehouse, not unloaded. Available in the UAE, UK and Netherlands.",
     r: ["S", "S", "S", "S", "S", "B"] }
 ];
-const INCO_COLS = ["Export clearance", "Inland haulage to port", "Ocean freight", "Cargo insurance", "Destination delivery", "Import duty & clearance"];
+export const INCO_COLS = ["Export clearance", "Inland haulage to port", "Ocean freight", "Cargo insurance", "Destination delivery", "Import duty & clearance"];
 
-const DOCUMENTS = [
+export const DOCUMENTS = [
   ["Commercial invoice", "Value, Incoterm, HS code and payment terms", "All"],
   ["Packing list", "Bag count, net and gross weight per container", "All"],
   ["Bill of lading", "Original or telex release / sea waybill", "All"],
@@ -351,14 +351,14 @@ const DOCUMENTS = [
   ["Halal, Kosher or organic certificate", "Transaction certificate per shipment", "On request"]
 ];
 
-const PAYMENT_TERMS = [
+export const PAYMENT_TERMS = [
   ["Letter of credit at sight", "Irrevocable LC confirmed by a first-class bank. Our standard for new buyers."],
   ["Cash against documents", "Documents released through banks on payment. For established buyers."],
   ["Advance & balance (T/T)", "30% advance with the purchase order, 70% against a scanned copy of the bill of lading."],
   ["Usance LC / open account", "Up to 90 days for buyers with credit insurance cover and trading history."]
 ];
 
-const LANES = [
+export const LANES = [
   ["Mundra / Nhava Sheva", "Jebel Ali, UAE", "5–7"],
   ["Mundra / Nhava Sheva", "Dammam, Saudi Arabia", "8–11"],
   ["Nhava Sheva", "Rotterdam, Netherlands", "24–32"],
@@ -371,7 +371,7 @@ const LANES = [
   ["Nhava Sheva", "Durban, South Africa", "17–21"]
 ];
 
-const OFFICES = [
+export const OFFICES = [
   { city: "Mumbai", role: "Headquarters & trade desk", addr: "Level 9, Trade Centre, Bandra Kurla Complex, Mumbai 400051, India", tz: "IST · UTC+5:30" },
   { city: "Indore", role: "Processing & quality laboratory", addr: "Plot 14, Sector F, Sanwer Road Industrial Area, Indore 452015, India", tz: "IST · UTC+5:30" },
   { city: "Dubai", role: "Middle East & Africa sales", addr: "Office 2204, JAFZA One, Jebel Ali Free Zone, Dubai, UAE", tz: "GST · UTC+4" },
@@ -379,7 +379,7 @@ const OFFICES = [
   { city: "Singapore", role: "South-East Asia & Far East sales", addr: "#12-03, 1 Harbourfront Avenue, Singapore 098632", tz: "SGT · UTC+8" }
 ];
 
-const TIMELINE = [
+export const TIMELINE = [
   ["2008", "Founded in Mumbai as a pulses trading house supplying the Gulf."],
   ["2011", "First basmati contracts; APEDA registration and the first container to Jebel Ali."],
   ["2014", "Indore processing unit opens with Sortex colour sorters and a cleaning line of 120 MT per day."],
@@ -390,7 +390,7 @@ const TIMELINE = [
   ["2026", "Singapore office. 1,200+ partner farms and shipments to 42 countries."]
 ];
 
-const LEADERS = [
+export const LEADERS = [
   { name: "Rohan Mehra", role: "Managing Director", note: "Founded the company in 2008. Twenty-five years in pulses and grain trading." },
   { name: "Ananya Iyer", role: "Director, Trade & Risk", note: "Leads the trade desk, contracts and hedging. Previously at a global commodity house." },
   { name: "Farid Al-Mansoori", role: "Head of MEA Sales, Dubai", note: "Manages distributor and retail accounts across the GCC and East Africa." },
@@ -399,7 +399,7 @@ const LEADERS = [
   { name: "Suresh Patil", role: "Head of Sourcing & Farmer Programmes", note: "Agronomist working with farmer producer organisations in six states." }
 ];
 
-const INSIGHTS = [
+export const INSIGHTS = [
   { tag: "Crop report", date: "2026-10-06", read: "4 min", title: "Basmati 2026–27: kharif arrivals and the price outlook for Q4",
     sum: "Arrivals in Punjab and Haryana mandis are running ahead of last season. We expect 1121 sella prices to soften by mid-November before Gulf Ramadan buying begins.",
     body: ["Early arrivals of 1509 started in the third week of September, and the first 1121 paddy reached mandis in Amritsar and Karnal at the start of October. Moisture levels are higher than usual after late rains, which will slow milling for two to three weeks.", "Buyers covering Ramadan 2027 requirements should consider booking aged 2025 crop now and new crop for January shipment. Our trade desk can quote fixed prices for shipment through March."] },
@@ -420,7 +420,7 @@ const INSIGHTS = [
     body: ["We will bring samples from our grains, pulses and spice lines. Contact the Dubai office to book a meeting slot."] }
 ];
 
-const FAQ = [
+export const FAQ = [
   ["What is your minimum order quantity?", "One 20-foot container (FCL) for most bulk lines, which is roughly 18–26 MT depending on the product. Cardamom, Darjeeling tea and some organic lines can ship less than a container load."],
   ["Can you send samples before we order?", "Yes. We send pre-shipment samples by courier free of charge for qualified buyers. The courier cost is credited against your first order."],
   ["Which Incoterms do you offer?", "FOB, CFR and CIF from all Indian loading ports, and DAP in the UAE, UK and Netherlands. See the logistics page for who is responsible for each cost."],
@@ -430,7 +430,7 @@ const FAQ = [
   ["What happens if a shipment arrives out of specification?", "Contracts follow GAFTA or FOSFA terms where applicable. Quality claims supported by an independent survey at destination are settled within 30 days."]
 ];
 
-const JOBS = [
+export const JOBS = [
   { title: "Trade Executive, Pulses Desk", place: "Mumbai", type: "Full-time" },
   { title: "Export Documentation Officer", place: "Mumbai", type: "Full-time" },
   { title: "Quality Analyst (HPLC / LC-MS)", place: "Indore", type: "Full-time" },
@@ -438,3 +438,4 @@ const JOBS = [
   { title: "Key Account Manager, Retail", place: "Dubai", type: "Full-time" },
   { title: "Sales Manager, Benelux & Germany", place: "Rotterdam", type: "Full-time" }
 ];
+
