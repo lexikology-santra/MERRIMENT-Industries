@@ -1,7 +1,6 @@
-import { lazy, Suspense } from 'react';
+import Harvest from './Harvest.jsx';
 import './home.css';
 
-const Drive3D = lazy(() => import('./Drive3D.jsx'));
 const IMG = '/images/company/';
 
 const OFFERS = [
@@ -26,7 +25,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Suspense fallback={<div style={{ height: '100vh' }} role="status">Loading the journey…</div>}><Drive3D /></Suspense>
+      <Harvest />
 
       <section className="hm-offers wrap">
         <h2>What we do</h2>

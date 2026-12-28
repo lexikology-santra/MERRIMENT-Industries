@@ -3,10 +3,11 @@ import Journey from './Journey.jsx';
 import LoadUp from './LoadUp.jsx';
 import Reveal from './Reveal.jsx';
 import Showcase from './Showcase.jsx';
+import Harvest from './Harvest.jsx';
 const Drive3D = lazy(() => import('./Drive3D.jsx'));
 
-const OPTIONS = { d: ['3D load and roll', Drive3D], e: ['Produce showcase', Showcase], a: ['A. Route', Journey], b: ['B. Flat load', LoadUp], c: ['C. Reveal', Reveal] };
-const current = () => (OPTIONS[location.hash.split('-')[1]] ? location.hash.split('-')[1] : 'd');
+const OPTIONS = { f: ['CGI harvest', Harvest], d: ['Live 3D truck', Drive3D], e: ['Produce showcase', Showcase], a: ['A. Route', Journey], b: ['B. Flat load', LoadUp], c: ['C. Reveal', Reveal] };
+const current = () => (OPTIONS[location.hash.split('-')[1]] ? location.hash.split('-')[1] : 'f');
 
 // Comparison page for choosing the animation style: #truck-a to #truck-e.
 export default function TruckLab() {

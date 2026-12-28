@@ -6,3 +6,5 @@
 .d3-cap p{font-size:18px;font-weight:500;margin-top:10px}
 @keyframes d3-in{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){.d3{height:100vh}.d3-cap{animation:none}}
+.d3.cgi{height:500vh;background:#1c120c}
+@media (prefers-reduced-motion:reduce){.d3.cgi{height:100vh}}
