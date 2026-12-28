@@ -1,0 +1,20 @@
+.tk{color:#0E2415}
+.lu{height:520vh;background:#FBFDF7}
+.tk-stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:0 16px;overflow:hidden}
+.lu h2{font-size:clamp(24px,4vw,44px);text-align:center}
+.lu svg{width:min(100%,900px);max-height:62vh}
+.lu-door{transform-origin:top}
+.lu-after{font-size:20px;font-weight:600;color:#045A1C;text-align:center}
+
+/* Without motion the five scenes simply stack. */
+.rv-scene{position:relative;margin:0;height:70vh}
+.rv-scene img{width:100%;height:100%;object-fit:cover}
+.rv-scene figcaption{position:absolute;left:0;top:56px;max-width:520px;background:#fff;padding:24px clamp(16px,4vw,40px);border-radius:0 24px 24px 0}
+.rv-scene h3{font-size:clamp(34px,5vw,64px);color:#045A1C}
+.rv-truck{display:none}
+.rv.is-on{height:600vh}
+.is-on .rv-stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.is-on .rv-scene{position:absolute;inset:0;height:auto}
+.is-on .rv-truck{display:block;position:absolute;left:0;bottom:0;width:max(52vw,460px);height:62vh}
+
+@media (prefers-reduced-motion:reduce){.lu{height:auto;padding:48px 0}.lu .tk-stage{position:static;height:auto}}

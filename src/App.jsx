@@ -169,7 +169,10 @@ export default function App() {
   return (
     <div onKeyDown={(event) => { if (event.key === 'Escape') setMenuOpen(false); }}>
       <Header route={route} basketCount={basketCount} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
-      <main id="main" tabIndex={-1}>{pageNodes}</main>
+      <main id="main" tabIndex={-1}>
+        {/* Keyed: app.js rewrites this DOM, so React must drop it whole, never patch it. */}
+        <div key={`${route.name}/${route.sub}`}>{pageNodes}</div>
+      </main>
       <Footer />
     </div>
   );
