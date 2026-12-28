@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import Journey from './Journey.jsx';
 import LoadUp from './LoadUp.jsx';
 import Reveal from './Reveal.jsx';
-import Showcase from './Showcase.jsx';
+import Showcase from './ShowcaseClassic.jsx';
 import Harvest from './Harvest.jsx';
 const Drive3D = lazy(() => import('./Drive3D.jsx'));
 

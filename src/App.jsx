@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { bindPage, getEnquiryCount, handleNewsletterSubmit, initializeLegacyBehaviors, renderPage, showToast } from '../assets/js/app.js';
 import { htmlToReact } from './htmlToReact.js';
 import Home from './home/Home.jsx';
+import Intro from './home/Intro.jsx';
 import Company from './home/Company.jsx';
 import Showcase from './home/Showcase.jsx';
 
@@ -17,7 +18,7 @@ const NAV_ITEMS = [
 const MOBILE_ITEMS = [...NAV_ITEMS, ['careers', 'Careers']];
 
 // No market-data feed is connected yet, so the dialog says so and takes the visitor to a quote.
-const RATE_ITEMS = ['Alphonso mango', 'Bhagwa pomegranate', 'Red onion', 'Cavendish banana', 'Thompson grapes', 'Basmati rice', 'Turmeric', 'Green cardamom'];
+const RATE_ITEMS = ['Cavendish Bananas', 'Bhagwa Pomegranate', 'Onion', 'Rice', 'Whole Turmeric', 'Whole Red Chilli', 'Dragon Fruit', 'Kiwi'];
 
 function LiveRates() {
   return (
@@ -35,7 +36,7 @@ function LiveRates() {
 
 function parseRoute(hash) {
   const raw = decodeURIComponent(hash.replace(/^#/, '')) || 'home';
-  if (raw.startsWith('product-')) return { name: 'product', sub: raw.slice(8) };
+  if (raw.startsWith('product-')) return { name: 'products', sub: '' }; // old specification pages
   const separator = raw.indexOf('-');
   return separator < 0
     ? { name: raw, sub: '' }
@@ -43,7 +44,6 @@ function parseRoute(hash) {
 }
 
 function routeIsActive(route, name) {
-  if (route.name === 'product') return name === 'products';
   if (route.name === 'careers') return name === 'about' || name === 'careers';
   return route.name === name;
 }
@@ -51,13 +51,7 @@ function routeIsActive(route, name) {
 function BrandMark() {
   return (
     <a className="brand" href="#home" aria-label="Merriment Industries, home">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <rect width="40" height="40" rx="6" fill="var(--primary)" />
-        <path d="M20 32V13" stroke="var(--on-primary)" strokeWidth="2" strokeLinecap="round" fill="none" />
-        <path d="M20 18c-4.2 0-7.2-3-7.2-8 4.2 0 7.2 3 7.2 8z" fill="var(--accent)" />
-        <path d="M20 23c4.2 0 7.2-3 7.2-8-4.2 0-7.2 3-7.2 8z" fill="var(--on-primary)" />
-        <path d="M11 32h18" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
-      </svg>
+      <img src="/images/company/mark-emerald.webp" alt="" width="46" height="38" />
       <span className="brand-name">Merriment<small>Industries</small></span>
     </a>
   );
@@ -129,10 +123,10 @@ function Footer() {
               </form>
             </div>
             <div><h4>Products</h4><ul>
-              <li><a href="#products-grains">Grains &amp; cereals</a></li><li><a href="#products-pulses">Pulses &amp; lentils</a></li><li><a href="#products-spices">Spices &amp; seeds</a></li><li><a href="#products-oilseeds">Oilseeds &amp; nuts</a></li><li><a href="#products-fresh">Fresh produce</a></li><li><a href="#products-beverage">Tea &amp; coffee</a></li>
+              <li><a href="#products-fresh-fruit">Fresh fruit</a></li><li><a href="#products-fresh-vegetable">Fresh vegetables</a></li><li><a href="#products-spice">Spices</a></li><li><a href="#products-pomegranate">Pomegranate</a></li><li><a href="#products-coconut">Coconut</a></li><li><a href="#products-coffee">Coffee</a></li>
             </ul></div>
             <div><h4>Trade</h4><ul>
-              <li><a href="#quality">Quality &amp; certifications</a></li><li><a href="#logistics">Incoterms &amp; shipping</a></li><li><a href="#logistics-documents">Export documents</a></li><li><a href="#products-calendar">Crop calendar</a></li><li><a href="#contact">Request a quote</a></li>
+              <li><a href="#quality">Quality &amp; certifications</a></li><li><a href="#logistics">Incoterms &amp; shipping</a></li><li><a href="#logistics-documents">Export documents</a></li><li><a href="#contact">Request a quote</a></li>
             </ul></div>
             <div><h4>Company</h4><ul>
               <li><a href="#about-history">Our history</a></li><li><a href="#about-leadership">Our leadership</a></li><li><a href="#insights">Market insights</a></li><li><a href="#careers">Careers</a></li><li><a href="https://www.merrimentengineers.com">Merriment Engineers</a></li>
@@ -181,10 +175,11 @@ export default function App() {
 
   return (
     <div onKeyDown={(event) => { if (event.key === 'Escape') setMenuOpen(false); }}>
+      {route.name === 'home' && <Intro />}
       <Header route={route} basketCount={basketCount} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <main id="main" tabIndex={-1}>
         {/* Keyed: app.js rewrites this DOM, so React must drop it whole, never patch it. */}
-        {route.name === 'products' && !route.sub && <Showcase />}
+        {route.name === 'products' && <Showcase key={route.sub} />}
         {route.name === 'home' ? <Home /> : route.name === 'about' ? <Company /> : <div key={`${route.name}/${route.sub}`}>{pageNodes}</div>}
       </main>
       <Footer />

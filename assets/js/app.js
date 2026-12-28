@@ -1,94 +1,13 @@
 /* Merriment Industries — views and routing.
-   Routes are plain hash tokens: #products, #products-pulses, #product-kabuli-chickpeas, #logistics-documents … */
-import { CATEGORIES, PRODUCTS, STATUS, OFFERS, CERTS, LAB_TESTS, INCOTERMS, INCO_COLS, DOCUMENTS, PAYMENT_TERMS, LANES, OFFICES, TIMELINE, LEADERS, INSIGHTS, FAQ, JOBS } from './data.js';
-import worldAtlas from 'world-atlas/countries-110m.json';
-import { feature } from 'topojson-client';
-import { geoNaturalEarth1, geoPath } from 'd3-geo';
+   Routes are plain hash tokens: #products, #products-coffee, #logistics-documents … */
+import { RANGE } from '../../src/home/range.js';
+import { CERTS, LAB_TESTS, INCOTERMS, INCO_COLS, DOCUMENTS, PAYMENT_TERMS, LANES, OFFICES, TIMELINE, LEADERS, INSIGHTS, FAQ, JOBS } from './data.js';
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const PRODUCT_IMAGES = {
-    "basmati-1121": "/images/products/1121-basmati-rice.webp",
-    "pusa-1509": "/images/products/1509-basmati-rice.webp",
-    "ir64-parboiled": "/images/products/ir64-parboiled-rice.webp",
-    "milling-wheat": "/images/products/milling-wheat.webp",
-    "yellow-maize": "/images/products/yellow-maize.webp",
-    "kabuli-chickpeas": "/images/products/kabuli-chickpeas.webp",
-    "red-lentils": "/images/products/red-lentils.webp",
-    "toor-dal": "/images/products/toor-dal-pigeon-peas.webp",
-    "green-mung": "/images/products/green-mung-beans.webp",
-    "turmeric-fingers": "/images/products/turmeric-fingers.webp",
-    "cumin-seed": "/images/products/cumin-seed.webp",
-    "red-chilli-teja": "/images/products/red-chilli-teja-s17.webp",
-    "black-pepper": "/images/products/black-pepper.webp",
-    "green-cardamom": "/images/products/green-cardamom.webp",
-    "coriander-seed": "/images/products/coriander-seed.webp",
-    "hulled-sesame": "/images/products/hulled-sesame-seed.webp",
-    "natural-sesame": "/images/products/natural-sesame-seed.webp",
-    "groundnut-kernels": "/images/products/groundnut-kernels.webp",
-    "yellow-mustard": "/images/products/mustard-seed.webp",
-    "red-onion": "/images/products/red-onion.webp",
-    "thompson-grapes": "/images/products/thompson-seedless-grapes.webp",
-    "pomegranate-bhagwa": "/images/products/pomegranate-bhagwa.webp",
-    "cavendish-banana": "/images/products/cavendish-banana.webp",
-    "alphonso-mango": "/images/products/alphonso-mango.webp",
-    "assam-ctc": "/images/products/assam-ctc-tea.webp",
-    "darjeeling-orthodox": "/images/products/darjeeling-orthodox-tea.webp",
-    "robusta-cherry": "/images/products/robusta-cherry-ab-green-coffee.webp",
-    "arabica-plantation": "/images/products/arabica-plantation-a-washed.webp",
-  };
-  const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
-  const MONTHS_LONG = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const byId = (id) => PRODUCTS.find((p) => p.id === id);
-  const catOf = (id) => CATEGORIES.find((c) => c.id === id);
+  const byId = (id) => RANGE.find((p) => p.id === id);
   const fmtDate = (d) => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-
-  const DESTINATION_COUNTRY_IDS = new Set([
-    784, 682, 512, 414, 634, // Middle East
-    528, 826, 276, 56, 724, // Europe & UK
-    458, 702, 704, 360, // South-East Asia
-    566, 404, 710, 818, // Africa
-    840, 124, 36 // Americas & Australia
-  ]);
-  const worldCountries = feature(worldAtlas, worldAtlas.objects.countries).features
-    .filter((country) => Number(country.id) !== 10);
-  const mapProjection = geoNaturalEarth1().fitExtent(
-    [[12, 10], [988, 350]],
-    { type: "FeatureCollection", features: worldCountries }
-  );
-  const mapPath = geoPath(mapProjection);
-  const worldMapPaths = worldCountries.map((country) => {
-    const id = Number(country.id);
-    const kind = id === 356
-      ? "market-map__country--origin"
-      : DESTINATION_COUNTRY_IDS.has(id) ? "market-map__country--market" : "";
-    const path = mapPath(country);
-    return path ? `<path class="market-map__country${kind ? ` ${kind}` : ""}" d="${path}"/>` : "";
-  }).join("");
-  const singaporePoint = mapProjection([103.8198, 1.3521]);
-  const marketMapMarkers = `
-    <circle class="market-map__marker market-map__marker--singapore" cx="${singaporePoint[0]}" cy="${singaporePoint[1]}" r="4"/>`;
-
-  const homeMarketMap = () => `
-    <section class="sec sec-alt market-reach">
-      <div class="wrap market-reach__grid">
-        <div class="market-reach__intro">
-          <span class="eyebrow">Global supply network</span>
-          <h2>Supplying Indian agro products across global markets.</h2>
-          <p>From India to trade lanes across the Middle East, Europe, Africa, Asia and the Americas.</p>
-          <div class="market-reach__legend" aria-label="Map legend">
-            <span><i class="market-reach__swatch market-reach__swatch--origin"></i>India · origin</span>
-            <span><i class="market-reach__swatch market-reach__swatch--market"></i>Listed destination markets</span>
-          </div>
-        </div>
-        <div class="market-reach__map" role="img" aria-label="World map highlighting India and the destinations listed in Merriment Industries’ trade lanes">
-          <svg viewBox="0 0 1000 360" aria-hidden="true" focusable="false">
-            <g>${worldMapPaths}${marketMapMarkers}</g>
-          </svg>
-        </div>
-      </div>
-    </section>`;
 
   /* ---------- Icons ---------- */
   const I = {
@@ -96,9 +15,6 @@ import { geoNaturalEarth1, geoPath } from 'd3-geo';
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
-    grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>',
-    list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
     seal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 1.8 3-.2.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.2L12 21l-2.4-1.8-3 .2-.9-2.9-2.4-1.8 1-2.8-1-2.8 2.4-1.8.9-2.9 3 .2z"/><path d="M9 12l2 2 4-4"/></svg>',
     lab: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7.5 15h9"/></svg>',
     ship: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l2 4h14l2-4H3z"/><path d="M5 17V9h14v8M9 9V5h6v4"/></svg>',
@@ -113,15 +29,6 @@ import { geoNaturalEarth1, geoPath } from 'd3-geo';
     clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     bank: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg>'
   };
-  const CAT_ICON = {
-    grains: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 22V9"/><path d="M12 9c-2.5-.5-4-2.5-4-5 2.5.5 4 2.5 4 5zM12 9c2.5-.5 4-2.5 4-5-2.5.5-4 2.5-4 5z"/><path d="M12 14c-2.5-.5-4-2.5-4-5 2.5.5 4 2.5 4 5zM12 14c2.5-.5 4-2.5 4-5-2.5.5-4 2.5-4 5z"/><path d="M12 19c-2.5-.5-4-2.5-4-5 2.5.5 4 2.5 4 5zM12 19c2.5-.5 4-2.5 4-5-2.5.5-4 2.5-4 5z"/></svg>',
-    pulses: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="8" cy="9" rx="4" ry="3"/><ellipse cx="16" cy="11" rx="4" ry="3"/><ellipse cx="10" cy="16" rx="4" ry="3"/></svg>',
-    spices: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M14 5c0-1.5 1-2.5 2.5-2.5"/><path d="M14 5c3 0 5 2.5 4 6-1.2 4.5-5 9-11 10.5C9 17 10 13 10.5 9 11 6.5 12 5 14 5z"/></svg>',
-    oilseeds: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3c3 3 4.5 6 4.5 9S15 18 12 21c-3-3-4.5-6-4.5-9S9 6 12 3z"/><path d="M12 7v10"/></svg>',
-    fresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 7c-1-2-3-3-5-2.5"/><path d="M12 7c-3-2-8-1-8 5 0 5 3.5 9 6 9 1 0 1.5-.5 2-.5s1 .5 2 .5c2.5 0 6-4 6-9 0-6-5-7-8-5z"/></svg>',
-    beverage: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a6 6 0 01-6 6h-1a6 6 0 01-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 010 5H16M8 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4"/></svg>'
-  };
-
   /* ---------- Storage (enquiry list) ---------- */
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -155,7 +62,6 @@ import { geoNaturalEarth1, geoPath } from 'd3-geo';
   }
 
   /* ---------- Shared fragments ---------- */
-  const chip = (status) => { const s = STATUS[status]; return `<span class="chip chip-${s.tone}">${s.label}</span>`; };
   const phero = (crumb, eyebrow, title, text, extra = "") => `
     <section class="phero"><div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span aria-hidden="true">/</span>${crumb}</nav>
@@ -170,332 +76,10 @@ import { geoNaturalEarth1, geoPath } from 'd3-geo';
       <div><h2>${title}</h2><p>${text}</p></div>
       <div class="cta-actions"><a class="btn btn-white" href="#contact">Request a quote</a><a class="btn btn-outline" href="#contact-catalogue">Request catalogue</a></div>
     </div></section>`;
-  const calRow = (p) => `<tr><td><a href="#product-${p.id}">${esc(p.name)}</a></td>${p.avail.map((v, i) => `<td class="m"><span class="cell cell-${v}" title="${MONTHS_LONG[i]}: ${["Not offered", "Available", "New crop / peak"][v]}"></span></td>`).join("")}</tr>`;
-  const calTable = (list) => `
-    <div class="tbl-wrap"><table class="tbl cal">
-      <thead><tr><th>Product</th>${MONTHS_LONG.map((m) => `<th class="m">${m}</th>`).join("")}</tr></thead>
-      <tbody>${list.map(calRow).join("")}</tbody>
-    </table></div>
-    <div class="legend"><span><i style="background:var(--primary)"></i>New crop / peak</span><span><i style="background:color-mix(in srgb,var(--secondary) 35%,transparent)"></i>Available from stock</span><span><i class="l0"></i>Not offered</span></div>`;
-
   /* ---------- Views ---------- */
   const views = {};
 
-  views.home = () => {
-    const offers = OFFERS.map((o) => {
-      const p = byId(o.p);
-      return `<tr data-href="#product-${p.id}" tabindex="0">
-        <td><b>${esc(p.name)}</b><small>${o.lot}</small></td>
-        <td>${esc(p.variant)}</td>
-        <td class="r num">${o.qty.toLocaleString("en")}</td>
-        <td>${o.ship}<small style="display:block">${o.inc}</small></td>
-      </tr>`;
-    }).join("");
-    const cats = CATEGORIES.map((c) => {
-      const n = PRODUCTS.filter((p) => p.cat === c.id).length;
-      return `<a class="cat" href="#products-${c.id}">
-        <div class="cat-top"><span class="glyph">${CAT_ICON[c.id]}</span><span class="cat-code">${c.code}</span></div>
-        <h3>${c.name}</h3><p>${c.blurb}</p>
-        <div class="cat-foot"><span>${n} product lines</span><span class="cat-go">${I.arrow}</span></div>
-      </a>`;
-    }).join("");
-    const today = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
-    return `
-    <section class="hero"><div class="wrap">
-      <div class="hero-copy">
-        <span class="eyebrow">Agricultural import &amp; export · Est. 2008</span>
-        <h1>Agricultural commodities, <em>contracted and shipped</em> to specification.</h1>
-        <p>Merriment Industries sources grains, pulses, spices, oilseeds, fresh produce, tea and coffee from audited farms, processes them in our own facilities and delivers to importers, distributors and food manufacturers in 42 countries.</p>
-        <div class="hero-cta">
-          <a class="btn btn-light" href="#products">Browse the catalogue ${I.arrow}</a>
-          <a class="btn btn-ghost-deep" href="#contact">Talk to the trade desk</a>
-        </div>
-        <div class="hero-facts">
-          <div><b class="num">180,000</b><span>MT shipped a year</span></div>
-          <div><b class="num">42</b><span>export markets</span></div>
-          <div><b class="num">1,200+</b><span>partner farms</span></div>
-          <div><b class="num">2008</b><span>trading since</span></div>
-        </div>
-      </div>
-      <div class="offer" aria-labelledby="offerTitle">
-        <div class="offer-head">
-          <div><h2 id="offerTitle">Current offer sheet</h2><small>Indicative lots open for contract</small></div>
-          <span class="offer-date"><span class="live-dot" aria-hidden="true"></span>Updated ${today}</span>
-        </div>
-        <div class="offer-scroll"><table>
-          <thead><tr><th>Commodity · Lot</th><th>Grade</th><th class="r">Qty (MT)</th><th>Shipment</th></tr></thead>
-          <tbody>${offers}</tbody>
-        </table></div>
-        <div class="offer-foot"><span>Prices on request. Subject to prior sale and final confirmation.</span><a class="link" href="#contact">Request prices ${I.arrow}</a></div>
-      </div>
-    </div></section>
-
-    <section class="trust" aria-label="Certifications"><div class="wrap">
-      <p class="trust-label">Certified facilities and registered exporter</p>
-      <div class="trust-list">
-        ${["ISO 22000", "FSSC 22000", "BRCGS AA", "HACCP", "GlobalG.A.P.", "USDA Organic", "Halal", "Kosher", "FDA Reg."].map((c) => `<span class="seal"><i>${I.check.replace('stroke-width="2"', 'stroke-width="3" width="12" height="12"')}</i>${c}</span>`).join("")}
-      </div>
-    </div></section>
-
-    <section class="sec"><div class="wrap">
-      ${secHead("Product portfolio", "Six commodity divisions, one accountable supplier.", "Every line is graded, lab-tested and packed to the destination market's standards. Specifications, packing and HS codes are listed for each product.")}
-      <div class="cats">${cats}</div>
-      <div style="margin-top:28px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
-        <a class="btn btn-primary" href="#products">View all ${PRODUCTS.length} products</a>
-        <a class="link" href="#products-calendar">See the crop calendar ${I.arrow}</a>
-      </div>
-    </div></section>
-
-    <section class="band" aria-label="Company figures"><div class="wrap">
-      <div class="stat"><b class="num">6</b><span>Indian loading ports, from Mundra to Kolkata</span></div>
-      <div class="stat"><b class="num">400+</b><span>pesticide residues screened on every lot</span></div>
-      <div class="stat"><b class="num">99.2%</b><span>of 2025 shipments accepted without claim</span></div>
-      <div class="stat"><b class="num">24 h</b><span>trade desk response on quotations</span></div>
-    </div></section>
-
-    <section class="sec"><div class="wrap">
-      ${secHead("Why buyers work with us", "Built for importers who cannot afford a rejected container.", "")}
-      <div class="pillars">
-        <div class="pillar"><span class="mono">01 · Origin</span><h3>Direct sourcing</h3><p>We buy from 1,200+ audited farms and farmer producer organisations, not through layers of brokers.</p></div>
-        <div class="pillar"><span class="mono">02 · Process</span><h3>Own processing</h3><p>Cleaning, Sortex colour sorting, steam sterilisation and packing in our Indore and Mundra units.</p></div>
-        <div class="pillar"><span class="mono">03 · Proof</span><h3>Tested every lot</h3><p>Residues, aflatoxin, ETO and microbiology tested before loading. The report ships with the documents.</p></div>
-        <div class="pillar"><span class="mono">04 · Delivery</span><h3>One trade desk</h3><p>Contracts, freight, documentation and claims handled by a single named account manager.</p></div>
-      </div>
-    </div></section>
-
-    <section class="sec sec-alt"><div class="wrap">
-      ${secHead("How an order moves", "From enquiry to discharge port in five steps.", "Typical lead time for stocked lines is two to three weeks from receipt of the letter of credit or advance.")}
-      <div class="process">
-        ${[["Enquiry", "Share product, specification, quantity, packing and destination port.", "Day 0"],
-           ["Offer & samples", "Indicative price and pre-shipment samples by courier.", "Day 1–7"],
-           ["Contract", "Sales contract and proforma invoice; LC or advance received.", "Day 7–10"],
-           ["Inspection & loading", "Lab testing, optional SGS / BV inspection, container stuffing.", "Day 10–20"],
-           ["Shipment & documents", "Bill of lading, phyto, COO and COA sent through banks or courier.", "Day 20+"]]
-          .map((s, i) => `<div class="pstep"><div class="pstep-n"><b>${String(i + 1).padStart(2, "0")}</b><i></i></div><h3>${s[0]}</h3><p>${s[1]}</p><small>${s[2]}</small></div>`).join("")}
-      </div>
-    </div></section>
-
-    <section class="sec"><div class="wrap split split-60">
-      <div>
-        <span class="eyebrow">Global markets</span>
-        <h2>Where our containers go.</h2>
-        <p class="lede">Share of export volume by destination region, financial year 2025–26. Sales offices in Dubai, Rotterdam and Singapore support buyers in their own time zone.</p>
-        <div class="regions" style="margin-top:28px">
-          ${[["Middle East", "UAE, Saudi Arabia, Oman, Kuwait, Qatar", 36], ["Europe & UK", "Netherlands, UK, Germany, Belgium, Spain", 24], ["South-East Asia", "Malaysia, Singapore, Vietnam, Indonesia", 18], ["Africa", "Nigeria, Kenya, South Africa, Egypt", 13], ["Americas & others", "USA, Canada, Australia", 9]]
-            .map((r) => `<div class="region"><div><b>${r[0]}</b><small>${r[1]}</small></div><div class="meter" role="img" aria-label="${r[2]} percent"><span style="width:${(r[2] / 36) * 100}%"></span></div><span class="pct">${r[2]}%</span></div>`).join("")}
-        </div>
-      </div>
-      <div>
-        <div class="tbl-wrap">
-          <table class="tbl">
-            <thead><tr><th>Trade lane</th><th class="r">Transit (days)</th></tr></thead>
-            <tbody>${LANES.slice(0, 7).map((l) => `<tr><td>${l[0]} → <b>${l[1]}</b></td><td class="r mono">${l[2]}</td></tr>`).join("")}</tbody>
-          </table>
-        </div>
-        <p style="margin-top:12px;font-size:13px;color:var(--fg-muted)">Indicative port-to-port transit, direct and transhipment services. <a class="link" href="#logistics">Logistics and Incoterms ${I.arrow}</a></p>
-      </div>
-    </div></section>
-
-    <section class="sec sec-alt"><div class="wrap">
-      ${secHead("Client references", "What procurement teams say.", "")}
-      <div class="quotes">
-        <figure class="quote"><blockquote>“Merriment's lots arrive exactly as graded. Our rejection rate on kabuli chickpeas is close to zero since we moved our volume to them.”</blockquote><cite><b>Head of Procurement</b>Food distributor, Dubai, UAE</cite></figure>
-        <figure class="quote"><blockquote>“The residue and ETO reports come with every shipment of cumin and sesame. That alone saves our QA team a week per container.”</blockquote><cite><b>Quality Manager</b>Spice packer, Rotterdam, Netherlands</cite></figure>
-        <figure class="quote"><blockquote>“One account manager, clear documents and vessels that leave when they say. We now buy our full basmati programme through them.”</blockquote><cite><b>Category Buyer</b>Retail chain, Kuala Lumpur, Malaysia</cite></figure>
-      </div>
-    </div></section>
-
-    <section class="sec"><div class="wrap">
-      ${secHead("Market insights", "Crop reports and trade briefings.", "Written by our trade desk for buyers planning their purchases.")}
-      <div class="posts">${INSIGHTS.slice(0, 3).map(postCard).join("")}</div>
-      <div style="margin-top:24px"><a class="link" href="#insights">All insights ${I.arrow}</a></div>
-    </div></section>
-    ${homeMarketMap()}
-    ${ctaBand()}`;
-  };
-
-  function postCard(a) {
-    return `<a class="post" href="#insights">
-      <div class="post-meta"><span class="chip plain">${a.tag}</span><time datetime="${a.date}">${fmtDate(a.date)}</time></div>
-      <h3>${esc(a.title)}</h3><p>${esc(a.sum)}</p>
-    </a>`;
-  }
-
-  /* --- Catalogue --- */
-  const catState = { cat: "all", q: "", view: store.get("mi-view", "grid"), status: "all" };
-
-  views.products = (sub) => {
-    if (sub && catOf(sub)) catState.cat = sub;
-    else if (!sub) catState.cat = "all";
-    const counts = Object.fromEntries(CATEGORIES.map((c) => [c.id, PRODUCTS.filter((p) => p.cat === c.id).length]));
-    return `
-    ${phero('<span>Products</span>', "", "Product catalogue", `${PRODUCTS.length} product lines across six divisions, with specifications, HS codes, packing and loading ports. Add products to an enquiry and request prices for all of them at once.`,
-      `<div class="phero-meta"><div><b class="num">${PRODUCTS.length}</b><span>product lines</span></div><div><b class="num">6</b><span>commodity divisions</span></div><div><b class="num">${PRODUCTS.filter((p) => p.status === "new-crop").length}</b><span>new-crop offers</span></div></div>`)}
-    <section class="sec-tight"><div class="wrap cat-layout">
-      <aside class="filters" aria-label="Filters">
-        <div><h3>Division</h3>
-          <div class="fl" id="catFilter">
-            <button data-cat="all">All products <span>${PRODUCTS.length}</span></button>
-            ${CATEGORIES.map((c) => `<button data-cat="${c.id}">${c.name} <span>${counts[c.id]}</span></button>`).join("")}
-          </div>
-        </div>
-        <div><h3>Availability</h3>
-          <div class="fl" id="statusFilter">
-            <button data-status="all">Any status</button>
-            ${Object.entries(STATUS).map(([k, s]) => `<button data-status="${k}">${s.label}</button>`).join("")}
-          </div>
-        </div>
-        <div class="fbox"><b>Need a custom specification?</b><span>We source to buyer specifications for grade, moisture, count and packing.</span><a class="link" href="#contact">Ask the trade desk ${I.arrow}</a></div>
-      </aside>
-      <div style="min-width:0">
-        <div class="toolbar">
-          <div class="search">${I.search}<label class="sr-only" for="q">Search products</label><input id="q" type="search" placeholder="Search by product, origin or HS code" value="${esc(catState.q)}" autocomplete="off"></div>
-          <div class="seg" role="group" aria-label="Layout">
-            <button data-view="grid" aria-label="Grid view">${I.grid}<span>Grid</span></button>
-            <button data-view="table" aria-label="Table view">${I.list}<span>Table</span></button>
-          </div>
-        </div>
-        <p class="result-meta" id="resultMeta" aria-live="polite"></p>
-        <div id="results"></div>
-      </div>
-    </div></section>
-
-    <section class="sec sec-alt" id="sec-calendar"><div class="wrap">
-      ${secHead("Crop calendar", "When each product is available.", "Plan contracts around harvest. New-crop months usually offer the best quality and pricing; stocked lines ship year-round.")}
-      <div id="calWrap">${calTable(PRODUCTS)}</div>
-    </div></section>
-    ${ctaBand("Can't find a product?", "We also trade dehydrated onion and garlic, jaggery, makhana, millets and frozen fruit on request. Tell us what you need.")}`;
-  };
-
-  function filteredProducts() {
-    const q = catState.q.trim().toLowerCase();
-    return PRODUCTS.filter((p) =>
-      (catState.cat === "all" || p.cat === catState.cat) &&
-      (catState.status === "all" || p.status === catState.status) &&
-      (!q || [p.name, p.variant, p.origin, p.hs, catOf(p.cat).name].join(" ").toLowerCase().includes(q)));
-  }
-  function renderResults() {
-    const list = filteredProducts();
-    const res = $("#results"); if (!res) return;
-    const catName = catState.cat === "all" ? "all divisions" : catOf(catState.cat).name;
-    $("#resultMeta").textContent = `Showing ${list.length} of ${PRODUCTS.length} products in ${catName}`;
-    $$("#catFilter button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === catState.cat));
-    $$("#statusFilter button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.status === catState.status));
-    $$(".seg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === catState.view));
-    if (!list.length) {
-      res.innerHTML = `<div class="empty"><b>No products match these filters</b>Clear the search or choose another division. If you need something we don't list, <a class="link" href="#contact">ask the trade desk</a>.</div>`;
-      return;
-    }
-    if (catState.view === "table") {
-      res.innerHTML = `<div class="tbl-wrap"><table class="tbl ptable">
-        <thead><tr><th>Product</th><th>Origin</th><th>HS code</th><th>MOQ</th><th>Status</th><th></th></tr></thead>
-        <tbody>${list.map((p) => `<tr>
-          <td><a href="#product-${p.id}">${esc(p.name)}</a><small>${esc(p.variant)}</small></td>
-          <td>${esc(p.origin)}</td><td class="mono">${p.hs}</td><td>${esc(p.moq)}</td><td>${chip(p.status)}</td>
-          <td class="r"><button class="btn btn-line btn-sm add-btn" data-add="${p.id}"></button></td></tr>`).join("")}</tbody>
-      </table></div>`;
-    } else {
-      res.innerHTML = `<div class="pgrid">${list.map((p) => `
-        <article class="pcard pcard-photo-card">
-          <div class="pcard-image">
-            <img src="${PRODUCT_IMAGES[p.id]}" alt="Product photograph of ${esc(p.name)}" loading="lazy" decoding="async">
-            ${chip(p.status)}
-            <div class="pcard-caption">
-              <h3><a href="#product-${p.id}">${esc(p.name)}</a></h3>
-              <p class="variant">${esc(p.variant)}</p>
-            </div>
-          </div>
-          <div class="pcard-body">
-            <dl class="kv">
-              <dt>Origin</dt><dd>${esc(p.origin.split(",")[0])}</dd>
-              <dt>HS code</dt><dd class="mono">${p.hs}</dd>
-              <dt>MOQ</dt><dd>${esc(p.moq)}</dd>
-              <dt>Loading</dt><dd>${esc(p.ports[0])}</dd>
-            </dl>
-          </div>
-          <div class="pcard-foot"><a class="btn btn-line btn-sm" href="#product-${p.id}">Specifications</a><button class="btn btn-primary btn-sm add-btn" data-add="${p.id}"></button></div>
-        </article>`).join("")}</div>`;
-    }
-    $$("[data-add]", res).forEach(syncAddBtn);
-    const cal = $("#calWrap");
-    if (cal) cal.innerHTML = calTable(catState.cat === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.cat === catState.cat));
-  }
-  function bindProducts() {
-    renderResults();
-    $("#catFilter").addEventListener("click", (e) => {
-      const b = e.target.closest("button"); if (!b) return;
-      catState.cat = b.dataset.cat;
-      history.replaceState(null, "", b.dataset.cat === "all" ? "#products" : `#products-${b.dataset.cat}`);
-      renderResults();
-    });
-    $("#statusFilter").addEventListener("click", (e) => {
-      const b = e.target.closest("button"); if (!b) return;
-      catState.status = b.dataset.status; renderResults();
-    });
-    $(".seg").addEventListener("click", (e) => {
-      const b = e.target.closest("button"); if (!b) return;
-      catState.view = b.dataset.view; store.set("mi-view", catState.view); renderResults();
-    });
-    $("#q").addEventListener("input", (e) => { catState.q = e.target.value; renderResults(); });
-  }
-
-  /* --- Product detail --- */
-  views.product = (id) => {
-    const p = byId(id);
-    if (!p) return views.notfound();
-    const c = catOf(p.cat);
-    const related = PRODUCTS.filter((x) => x.cat === p.cat && x.id !== p.id).slice(0, 3);
-    return `
-    ${phero(`<a href="#products">Products</a><span aria-hidden="true">/</span><a href="#products-${c.id}">${c.name}</a><span aria-hidden="true">/</span><span>${esc(p.name)}</span>`, "", esc(p.name), esc(p.desc),
-      `<div class="pd-hero-tags">${chip(p.status)}<span class="mono">HS ${p.hs}</span><span class="mono">${esc(p.variant)}</span><span class="mono">${esc(p.origin)}</span></div>`)}
-    <section class="sec-tight"><div class="wrap pd">
-      <div class="pd-main">
-        <div>
-          <h2>Typical specification</h2>
-          <div class="tbl-wrap"><table class="tbl"><tbody>
-            ${p.specs.map((s) => `<tr><td class="k">${esc(s[0])}</td><td>${esc(s[1])}</td></tr>`).join("")}
-          </tbody></table></div>
-          <p style="margin-top:10px;font-size:13px;color:var(--fg-muted)">Typical values. Final specification is confirmed in the sales contract and certificate of analysis. Custom grades available.</p>
-        </div>
-        <div>
-          <h2>Availability by month</h2>
-          <div class="months" role="img" aria-label="Availability calendar">
-            ${p.avail.map((v, i) => `<div><span class="cell cell-${v}"></span>${MONTHS[i]}</div>`).join("")}
-          </div>
-          <div class="legend"><span><i style="background:var(--primary)"></i>New crop / peak</span><span><i style="background:color-mix(in srgb,var(--secondary) 35%,transparent)"></i>Available from stock</span><span><i class="l0"></i>Not offered</span></div>
-        </div>
-        <div class="split" style="gap:32px">
-          <div><h2>Packing options</h2><ul class="checks" style="margin-top:0">${p.packing.map((x) => `<li>${I.check}<span>${esc(x)}</span></li>`).join("")}</ul></div>
-          <div><h2>Certifications</h2><div class="taglist">${p.certs.map((x) => `<span>${esc(x)}</span>`).join("")}</div></div>
-        </div>
-        <div>
-          <h2>Documents supplied</h2>
-          <div class="taglist">${["Commercial invoice", "Packing list", "Bill of lading", "Certificate of origin", "Phytosanitary certificate", "Certificate of analysis"].concat(p.cat === "fresh" ? [] : ["Fumigation certificate"]).map((d) => `<span>${d}</span>`).join("")}</div>
-        </div>
-        ${related.length ? `<div><h2>Related products</h2><div class="related">${related.map((r) => `<a class="rel" href="#product-${r.id}"><b>${esc(r.name)}</b><small>${esc(r.variant)}</small></a>`).join("")}</div></div>` : ""}
-      </div>
-      <aside class="pd-side">
-        <div class="panel">
-          <h3>Trade summary</h3>
-          <dl class="kv">
-            <dt>Origin</dt><dd>${esc(p.origin)}</dd>
-            <dt>HS code</dt><dd class="mono">${p.hs}</dd>
-            <dt>Minimum order</dt><dd>${esc(p.moq)}</dd>
-            <dt>Container load</dt><dd>${esc(p.fcl)}</dd>
-            <dt>Loading ports</dt><dd>${p.ports.map(esc).join(", ")}</dd>
-            <dt>Incoterms</dt><dd>FOB, CFR, CIF${p.cat === "fresh" ? "" : ", DAP"}</dd>
-            <dt>Payment</dt><dd>LC at sight, CAD, T/T</dd>
-          </dl>
-          <div class="panel-cta">
-            <button class="btn btn-primary add-btn" data-add="${p.id}"></button>
-            <a class="btn btn-line" href="#contact">Request a quote now</a>
-          </div>
-          <p class="panel-note">Samples are sent free of charge to qualified buyers. The trade desk replies within one working day.</p>
-        </div>
-      </aside>
-    </div></section>
-    ${ctaBand(`Need ${esc(p.name.toLowerCase())} on a regular schedule?`, "Annual and seasonal supply contracts with fixed specifications, staggered shipments and price review windows.")}`;
-  };
+  views.home = views.products = () => ""; // drawn by src/home/Home.jsx and src/home/Showcase.jsx
 
   /* --- Quality --- */
   views.quality = () => `
@@ -750,7 +334,7 @@ import { geoNaturalEarth1, geoPath } from 'd3-geo';
             <div class="enq-list" id="enqList"></div>
             <div class="row">
               <div class="field"><label for="addProduct">Add a product</label>
-                <select id="addProduct"><option value="">Select a product…</option>${CATEGORIES.map((c) => `<optgroup label="${c.name}">${PRODUCTS.filter((p) => p.cat === c.id).map((p) => `<option value="${p.id}">${esc(p.name)} — ${esc(p.variant)}</option>`).join("")}</optgroup>`).join("")}</select>
+                <select id="addProduct"><option value="">Select a product…</option>${[...new Set(RANGE.map((p) => p.cat))].map((cat) => `<optgroup label="${cat}">${RANGE.filter((p) => p.cat === cat).map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("")}</optgroup>`).join("")}</select>
               </div>
               <div class="field"><label for="packing">Packing <span class="opt">(optional)</span></label><input id="packing" placeholder="e.g. 25 kg PP bags, private label"></div>
             </div>
@@ -817,7 +401,7 @@ import { geoNaturalEarth1, geoPath } from 'd3-geo';
     const ids = Object.keys(enquiry);
     box.innerHTML = ids.length ? ids.map((id) => {
       const p = byId(id);
-      return `<div class="enq-item"><div><b>${esc(p.name)}</b><small>HS ${p.hs} · MOQ ${esc(p.moq)}</small></div>
+      return `<div class="enq-item"><div><b>${esc(p.name)}</b><small>${esc(p.origin)} · ${esc(p.pack)}</small></div>
         <label class="sr-only" for="qty-${id}">Quantity in MT for ${esc(p.name)}</label>
         <input id="qty-${id}" data-qty="${id}" inputmode="decimal" placeholder="Qty (MT)" value="${esc(enquiry[id])}">
         <button type="button" data-remove="${id}" aria-label="Remove ${esc(p.name)}">${I.x}</button></div>`;
@@ -879,14 +463,14 @@ import { geoNaturalEarth1, geoPath } from 'd3-geo';
       <h2>Terms of trade</h2>
       <p>Offers on this website are indicative and subject to prior sale and written confirmation. Each sale is governed by the signed sales contract, which states the specification, quantity, price, Incoterm, shipment period, payment terms and dispute resolution. Where applicable, GAFTA or FOSFA standard contract terms apply.</p>
       <h2>Cookies</h2>
-      <p>This website stores your enquiry list and catalogue layout in your browser so they are kept between visits. It does not use advertising cookies.</p>
+      <p>This website stores your enquiry list in your browser so it is kept between visits. It does not use advertising cookies.</p>
     </div></div></section>`;
 
   views.notfound = () => `
     ${phero("<span>Not found</span>", "", "This page doesn't exist", "The link may be out of date. Use the menu, or go to the product catalogue.")}
     <section class="sec-tight"><div class="wrap"><a class="btn btn-primary" href="#products">Go to the catalogue</a></div></section>`;
 
-const TITLES = { home: "Agricultural import & export", products: "Product catalogue", quality: "Quality & certifications", logistics: "Logistics & trade terms", sustainability: "Sustainability", about: "Company", insights: "Market insights", careers: "Careers", contact: "Request a quote", legal: "Legal" };
+const TITLES = { home: "Agricultural import & export", products: "Our products", quality: "Quality & certifications", logistics: "Logistics & trade terms", sustainability: "Sustainability", about: "Company", insights: "Market insights", careers: "Careers", contact: "Request a quote", legal: "Legal" };
 
 export function renderPage(name, sub = "") {
   const view = views[name] || views.notfound;
@@ -894,18 +478,20 @@ export function renderPage(name, sub = "") {
 }
 
 export function bindPage(name, sub = "") {
-  const p = name === "product" ? byId(sub) : null;
-  document.title = `${p ? p.name : TITLES[name] || "Not found"} · Merriment Industries`;
-  if (name === "products") bindProducts();
+  document.title = `${TITLES[name] || "Not found"} · Merriment Industries`;
   if (name === "contact") bindContact();
   const main = $("#main");
   $$(`[data-add]`, main).forEach((button) => {
     syncAddBtn(button);
-    button.addEventListener("click", () => toggleEnquiry(button.dataset.add));
+    button.onclick = () => toggleEnquiry(button.dataset.add); // not addEventListener: a second bind would toggle twice
   });
   const target = sub && document.getElementById("sec-" + sub);
   if (target) requestAnimationFrame(() => window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 90 }));
   else window.scrollTo({ top: 0 });
+}
+
+export function addToEnquiry(id) {
+  if (enquiry[id] === undefined) { enquiry[id] = ""; saveEnquiry(); }
 }
 
 export function getEnquiryCount() {

@@ -1,0 +1,138 @@
+.st{height:1100vh;position:relative}
+.st-stage{--wipe:-12;position:sticky;top:73px;height:calc(100vh - 73px);height:calc(100svh - 73px);overflow:hidden;background:#050705;isolation:isolate}
+.st-stage img{display:block;max-width:none}
+
+.st-scene,.st-port,.st-sea{position:absolute;inset:0;overflow:hidden}
+.st-field,.st-people,.st-leaves,.st-port img,.st-sea img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.st-field{transform-origin:65% 55%}
+.st-people,.st-leaves{transform-origin:60% 100%}
+.st-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,6,.82) 0%,rgba(5,8,6,.45) 34%,transparent 58%);pointer-events:none}
+.st-field,.st-people,.st-leaves{will-change:transform}
+.st-sea{-webkit-mask-image:linear-gradient(transparent 14%,#000 55%);mask-image:linear-gradient(transparent 14%,#000 55%)}
+
+/* The packing photographs share one frame; its box centre (49.8%, 47%) sits mid-screen. */
+.st-box{position:absolute;--box:max(100vw,(100svh - 73px) * 1.5);width:var(--box);aspect-ratio:3/2;left:calc(50% - var(--box) * .498);top:calc(50% - var(--box) * .313);transform-origin:49.8% 47%;container-type:inline-size}
+.st-shot{position:absolute;inset:0;width:100%;height:100%}
+/* The sealed box was photographed closer than the open one. */
+.st-shot:last-of-type{transform:scale(.83);transform-origin:49.8% 46%;box-shadow:0 0 0 30vw #070707}
+
+.st-figure{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;margin:0;text-align:center;color:#2c1c0c;line-height:1.1;white-space:nowrap}
+.st-figure strong{display:block;font:800 1em/1 var(--font-body);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.st-figure span{display:block;font-size:max(13px,.24em);font-weight:600;margin-top:.5em}
+.st-in-box{top:-6%;font-size:6cqw}
+.st-top{position:absolute;--tw:min(82vw,900px);left:calc(50% - var(--tw) / 2);top:calc(50% - var(--tw) * .197);width:var(--tw);container-type:inline-size}
+.st-top img{width:100%;height:auto}
+.st-on-top{font-size:12cqw;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+
+/* Container, then its crane spreader above it. */
+.st-lift{position:absolute;--cw:min(56vw,700px);left:calc(50% - var(--cw) / 2);top:calc(56% - var(--cw) * .176);width:var(--cw);aspect-ratio:173/61}
+.st-cargo,.st-hold{width:100%;height:100%}
+.st-spreader{position:absolute;width:108%;left:-3.8%;top:-337%}
+.st-spreader img{width:100%;height:auto}
+.st-spreader::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:900vh;background:linear-gradient(90deg,transparent 18.3%,#4a4d52 18.3% 18.8%,transparent 18.8% 22.9%,#4a4d52 22.9% 23.4%,transparent 23.4% 74.5%,#4a4d52 74.5% 75%,transparent 75% 79.2%,#4a4d52 79.2% 79.7%,transparent 79.7%)}
+
+.st-drift{position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--wipe) * 1%),#000 calc(var(--wipe) * 1% + 10%));mask-image:linear-gradient(90deg,transparent calc(var(--wipe) * 1%),#000 calc(var(--wipe) * 1% + 10%))}
+.st-ship{position:absolute;--sw:min(94vw,1400px);left:calc(50% - var(--sw) / 2);bottom:calc(17% - var(--sw) * .037);width:var(--sw);aspect-ratio:3/1}
+.st-ship .st-hull{width:100%;height:100%}
+.st-ship .st-hold{position:absolute;left:49.26%;top:34.12%;width:7.97%;height:8.43%}
+.st-plane{position:absolute;--pw:min(88vw,1250px);left:calc(50% - var(--pw) / 2);top:calc(52% - var(--pw) * .32);width:var(--pw);height:auto;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--wipe) * 1%),transparent calc(var(--wipe) * 1% + 10%));mask-image:linear-gradient(90deg,#000 calc(var(--wipe) * 1%),transparent calc(var(--wipe) * 1% + 10%))}
+
+.st-cap{position:absolute;left:clamp(16px,5vw,80px);right:clamp(16px,5vw,80px);top:clamp(20px,6svh,72px);color:#14201a;text-align:center;pointer-events:none}
+.st-cap a,.st-cap button{pointer-events:auto}
+.st-cap.st-hero,.st-still-hero .st-copy{color:#fff;text-align:left;right:auto;max-width:min(560px,44vw);top:50%;translate:0 -50%;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.st-hero h1,.st-hero p,.st-still-hero h1,.st-still-hero p{margin-inline:0}
+.st-hero .st-cta,.st-still-hero .st-cta{justify-content:flex-start}
+.st-cap h1,.st-cap h2,.st-still h2{font-size:clamp(32px,5vw,64px);max-width:20ch;margin-inline:auto;color:inherit}
+.st-cap h1,.st-still-hero h1{font-size:clamp(32px,min(4.6vw,8.4svh),72px);line-height:1.08}
+.st-cap p,.st-still p{font-size:clamp(16px,1.4vw,19px);max-width:52ch;margin:12px auto 0}
+.st-cta{justify-content:flex-start}
+.st-cap h1,.st-cap h2,.st-still h2{font-size:clamp(32px,5vw,64px);max-width:20ch;margin-inline:auto;color:inherit}
+.st-cap h1,.st-still-hero h1{font-size:clamp(32px,min(4.6vw,8.4svh),72px);line-height:1.08}
+.st-cap p,.st-still p{font-size:clamp(16px,1.4vw,19px);max-width:52ch;margin:12px auto 0}
+.st-cap.dark{color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.55)}
+.st-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:40px clamp(48px,11vw,190px);margin:clamp(36px,8svh,80px) 0 clamp(24px,5svh,48px)}
+.st-stats div{display:flex;flex-direction:column-reverse}
+.st-stats dd{margin:0;font:700 clamp(44px,7vw,104px)/1 var(--font-head);color:#1f4d2e;font-variant-numeric:tabular-nums}
+.st-stats dt{font-size:16px;font-weight:600;margin-top:6px}
+.st-c-plane{top:clamp(24px,16svh,160px)}
+.st-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:20px;text-shadow:none}
+.st-skip{background:none;border:0;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding-inline:8px}
+
+.st-still-hero{position:relative;height:calc(100svh - 73px);min-height:560px;overflow:hidden}
+.st-still-hero .st-copy{position:absolute;left:clamp(16px,5vw,80px)}
+.st-stills .st-still{padding:56px 16px 0;text-align:center;background:#f2e8c4;color:#14201a;overflow:hidden}
+.st-stills .st-still.dark{background:#070707;color:#fff}
+.st-still img{display:block;width:min(100%,1100px);height:auto;margin:32px auto 0;padding-bottom:40px}
+.st-photo{position:relative;max-width:1100px;margin:auto;container-type:inline-size}
+.st-still .st-figure{inset:32px 0 40px}
+
+@media (max-width:700px){
+  .st-cap.st-hero,.st-still-hero .st-copy{left:16px;right:16px;max-width:none;top:clamp(16px,3svh,32px);translate:none;text-align:center}
+  .st-hero h1,.st-hero p,.st-still-hero h1,.st-still-hero p{margin-inline:auto}
+  .st-hero .st-cta,.st-still-hero .st-cta{justify-content:center;margin-top:14px;gap:8px}
+  .st-cap h1,.st-still-hero h1{font-size:clamp(28px,8.4vw,40px)}
+  .st-cap.st-hero p,.st-still-hero p{font-size:15px}
+  .st-hero .btn,.st-still-hero .btn{padding:10px 14px}
+  .st-hero .st-skip{flex-basis:100%}
+  .st-scene::after{background:linear-gradient(rgba(5,8,6,.85) 0%,rgba(5,8,6,.6) 42%,transparent 60%)}
+  /* The farmers sit on the right of their picture: keep them centred on a narrow screen. */
+  .st-people{left:auto;right:-4%;width:150vw;height:auto;top:auto;bottom:0}
+  .st-field,.st-leaves{object-position:70% 100%}
+  .st-box{--box:150vw}
+  .st-top{--tw:94vw}
+  .st-on-top{font-size:13cqw}
+  .st-lift{--cw:78vw}
+  .st-plane{--pw:98vw}
+}
+
+/* 00 intro: black, small silver and forest-green lettering, soft shadow, one shine. */
+.intro{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow:hidden;cursor:pointer;background:radial-gradient(70% 55% at 50% 42%,#1b211e 0%,#0a0c0b 55%,#000 100%);animation:intro-lift .55s cubic-bezier(.7,0,.2,1) 3.05s forwards}
+.intro::before{content:"";position:absolute;inset:-20%;background:linear-gradient(112deg,transparent 42%,rgba(214,226,222,.07) 49%,transparent 58%);animation:intro-sweep 2.8s cubic-bezier(.45,0,.2,1) both}
+.intro-mark{position:relative;height:clamp(64px,13svh,108px);aspect-ratio:545/450;background:url(/images/company/mark-emerald.webp) center/contain no-repeat;filter:drop-shadow(0 10px 18px rgba(0,0,0,.8)) drop-shadow(0 0 22px rgba(46,200,130,.3));animation:intro-rise 1s cubic-bezier(.16,1,.3,1) both}
+/* the light runs across the letter only: the logo itself is the mask */
+.intro-mark::after{content:"";position:absolute;inset:0;-webkit-mask:url(/images/company/mark-emerald.webp) center/contain no-repeat;mask:url(/images/company/mark-emerald.webp) center/contain no-repeat;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%) no-repeat;background-size:280% 100%;background-position:135% 0;animation:intro-shine 1.1s ease-in-out 1.1s forwards}
+.intro-name{position:relative;margin:0;padding:0 16px;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.5em;font:600 clamp(22px,3.4vw,46px)/1.3 var(--font-head);letter-spacing:.14em;text-transform:uppercase;filter:drop-shadow(0 10px 16px rgba(0,0,0,.85))}
+.intro-word{position:relative;display:block;color:transparent;background:linear-gradient(180deg,#fff 20%,#b9c2bf 58%,#8d9894 70%,#e6ebe9 90%);-webkit-background-clip:text;background-clip:text;animation:intro-rise 1s cubic-bezier(.16,1,.3,1) .2s both}
+.intro-word+.intro-word{animation-delay:.4s;background-image:linear-gradient(180deg,#8fc7a0 15%,#3f8a5a 55%,#2a6640 72%,#6fae83 92%)}
+.intro-word::after{content:attr(data-word);position:absolute;inset:0;color:transparent;background:linear-gradient(105deg,transparent 40%,#fff 50%,transparent 60%) no-repeat;background-size:280% 100%;background-position:135% 0;-webkit-background-clip:text;background-clip:text;animation:intro-shine 1.1s ease-in-out 1.55s forwards}
+@keyframes intro-rise{from{opacity:0;transform:translateY(.4em) scale(1.08)}to{opacity:1;transform:none}}
+@keyframes intro-sweep{from{transform:translateX(-70%)}to{transform:translateX(70%)}}
+@keyframes intro-shine{to{background-position:-35% 0}}
+@keyframes intro-lift{to{transform:translateY(-101%)}}
+
+/* The last screen lifts away and uncovers the next section. */
+.st-stage{z-index:2}
+@media (prefers-reduced-motion:no-preference){.st{margin-bottom:calc(73px - 100svh)}.st+*{position:relative}}
+
+/* the long footer email widened phones */
+.ftr li{overflow-wrap:anywhere}
+
+/* First screen: restrained type in silver and white, forest green shadow over the photograph. */
+.st-cap.st-hero h1,.st-still-hero h1{font:600 clamp(28px,min(3.1vw,5.6svh),46px)/1.18 var(--font-head);letter-spacing:.005em;color:#f4f6f5}
+.st-cap.st-hero p,.st-still-hero p{font-size:16px;color:#d5dcda;margin-top:12px;max-width:44ch}
+.st-cap.st-hero .st-mission,.st-still-hero .st-mission{margin:14px 0 0;color:#9fc9ad;font-size:14px;letter-spacing:.02em}
+.st-hero .btn,.st-still-hero .btn{font-size:14px;padding:9px 16px}
+:is(.st,.st-stills) .st-scene::after,:is(.st,.st-stills) .st-still-hero::after{background:linear-gradient(90deg,rgba(4,14,9,.9),rgba(8,30,18,.55) 38%,transparent 66%),linear-gradient(transparent 45%,rgba(3,10,6,.75))}
+:is(.st,.st-stills) .st-cap.st-hero,:is(.st,.st-stills) .st-still-hero .st-copy{top:auto;bottom:clamp(28px,9svh,90px);translate:none;max-width:min(460px,42vw)}
+:is(.st,.st-stills) .st-people{left:9%}
+.st-still-hero::after{content:"";position:absolute;inset:0;pointer-events:none}
+.st-still-hero .st-copy{z-index:1}
+@media (max-width:700px){
+  :is(.st,.st-stills) .st-cap.st-hero,:is(.st,.st-stills) .st-still-hero .st-copy{left:16px;right:16px;max-width:none;top:clamp(14px,2.5svh,28px);bottom:auto;translate:none;text-align:center}
+  :is(.st,.st-stills) .st-hero p,:is(.st,.st-stills) .st-still-hero p{margin-inline:auto}
+  :is(.st,.st-stills) .st-hero .st-cta{justify-content:center;margin-top:12px}
+  :is(.st,.st-stills) .st-people{left:auto;top:auto}
+  :is(.st,.st-stills) .st-scene::after,:is(.st,.st-stills) .st-still-hero::after{background:linear-gradient(rgba(4,14,9,.92),rgba(8,30,18,.7) 40%,transparent 62%)}
+  .st-cap.st-hero p,.st-still-hero p{font-size:14px}
+  .st-cap.st-hero .st-mission{font-size:13px;margin-top:8px}
+}
+
+/* Home film: no navigation until the last screen lifts away. */
+body.has-film .util{display:none}
+body.has-film .hdr{position:fixed;left:0;right:0;visibility:hidden;transform:translateY(-100%);transition:transform .6s cubic-bezier(.16,1,.3,1),visibility 0s .6s}
+body.has-film.film-done .hdr{visibility:visible;transform:none;transition:transform .6s cubic-bezier(.16,1,.3,1) .5s,visibility 0s .5s}
+body.has-film .st-stage{top:0;height:100vh;height:100svh}
+body.has-film .st{margin-bottom:-100svh}
+body.has-film .st-box{--box:max(100vw,150svh)}
+body.has-film .hm-offers{padding-top:128px}
+@media (max-width:700px){body.has-film .st-box{--box:150vw}}

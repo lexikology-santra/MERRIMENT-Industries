@@ -74,7 +74,9 @@ function nodeToReact(node, key) {
     props[propName] = BOOLEAN_ATTRIBUTES.has(name) ? true : attribute.value;
   }
 
-  const children = Array.from(node.childNodes).map((child, index) => nodeToReact(child, `${key}-${index}`));
+  // Table rows may not hold the whitespace between tags; React warns about it.
+  const nodes = /^(table|thead|tbody|tfoot|tr)$/.test(tag) ? Array.from(node.childNodes).filter((child) => child.nodeType !== Node.TEXT_NODE || child.nodeValue.trim()) : Array.from(node.childNodes);
+  const children = nodes.map((child, index) => nodeToReact(child, `${key}-${index}`));
   const voidTags = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
   return createElement(tag, props, ...(voidTags.has(tag) ? [] : children));
 }

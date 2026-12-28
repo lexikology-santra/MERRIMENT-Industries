@@ -2,6 +2,8 @@
    All figures are sample content for the website build and should be replaced
    with verified company data before launch. */
 
+/* CATEGORIES, PRODUCTS, STATUS and OFFERS are sample data for the admin demo only.
+   The website's product list is src/home/range.js. */
 export const CATEGORIES = [
   { id: "grains", name: "Grains & Cereals", short: "Grains", code: "GRN",
     blurb: "Basmati and non-basmati rice, milling wheat and feed maize, in bulk or private-label retail packs." },

@@ -6,21 +6,42 @@
 .hm-hero p{font-size:19px;max-width:52ch;margin:16px 0 26px}
 .hm-cta{display:flex;gap:12px;flex-wrap:wrap}
 
-.hm-offers{padding-block:88px}
+.hm-offers{padding-block:64px 120px;background:var(--bg,#fff)}
 .hm-offers h2,.hm-markets h2,.hm-group h2{font-size:clamp(28px,4vw,44px);margin-bottom:32px}
-.hm-offer{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:center;padding:20px 0;border-top:1px solid var(--line-strong);text-decoration:none}
-.hm-offer img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px}
-.hm-offer strong{display:block;font:600 clamp(22px,2.6vw,30px)/1.2 var(--font-head);margin-bottom:6px;color:#045A1C}
-.hm-offer:hover strong{text-decoration:underline}
+.hm-card{--top:calc(89px + var(--i) * 56px);position:sticky;top:var(--top);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:56px minmax(0,1fr);column-gap:32px;height:clamp(320px,100svh - 290px,420px);margin-bottom:12svh;padding:0 32px 24px;border-radius:18px;text-decoration:none;color:#14201a;background:#eef3e6;box-shadow:0 -10px 34px rgba(8,30,16,.16);transform-origin:50% 0;overflow:hidden}
+.hm-card:nth-of-type(even){background:#f6edca}
+.hm-card:nth-of-type(3){background:#d9ead4}
+.hm-card:nth-of-type(4){background:#0f3324;color:#fff}
+.hm-card:last-child{margin-bottom:0}
+.hm-card strong{grid-column:1/-1;align-self:center;font:600 clamp(19px,2.4vw,30px)/1.1 var(--font-head)}
+.hm-card span{align-self:center;font-size:clamp(16px,1.5vw,20px);max-width:38ch}
+.hm-card img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:10px}
+.hm-card:hover strong{text-decoration:underline}
 
 .hm-markets{background:#0b2b21;color:#fff;padding-block:72px}
-.hm-markets ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:12px 48px;font:600 clamp(24px,3.4vw,40px)/1.3 var(--font-head)}
+.hm-markets svg{display:block;width:100%;height:auto;overflow:hidden}
+.hm-markets svg path{fill:#1b4234;stroke:#0b2b21;stroke-width:.7}
+.hm-markets svg path.is-market{fill:#7fb069}
+.hm-markets svg path.is-home{fill:#e7c95a}
+.hm-markets svg path.route{fill:none;stroke:#f6e7a6;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s ease-in-out}
+.hm-markets.is-seen svg path.route{stroke-dashoffset:0}
+.hm-markets circle{fill:#fff}
+.hm-markets circle.hub{fill:#e7c95a;stroke:#fff;stroke-width:3}
+.hm-markets text{fill:#fff;font:600 15px var(--font-body);text-anchor:middle;paint-order:stroke;stroke:#0b2b21;stroke-width:4px}
+.hm-markets circle.hub+text{text-anchor:start}
+.hm-markets ul{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 32px;font:600 clamp(17px,1.8vw,22px)/1.4 var(--font-head)}
 
-.hm-group{padding-block:88px}
+.hm-group{padding-block:64px;min-height:50svh}
 .hm-group>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.hm-group a{text-decoration:none}
-.hm-group img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:6px;margin-bottom:12px}
-.hm-group strong{display:block;font:600 24px var(--font-head)}
+.hm-group article{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:28px 20px;border:1px solid var(--line-strong);border-radius:14px;background:#fff}
+.hm-group article>img,.hm-group article>svg{width:auto;height:96px;max-width:100%;object-fit:contain}
+.hm-group svg{fill:none;stroke:#1f4d2e;stroke-width:1.1}
+.hm-group h3{font-size:22px;margin:0}
+.hm-group p{margin:0;font-size:15px;max-width:40ch}
+.hm-group article a,.hm-group article>span{margin-top:auto;padding:9px 22px;border-radius:999px;font-weight:600;font-size:14px}
+.hm-group article a{background:#1f4d2e;color:#fff;text-decoration:none}
+.hm-group article>span{border:1px dashed var(--line-strong);color:var(--fg-muted)}
+@media (prefers-reduced-motion:reduce){.hm-markets svg path.route{transition:none;stroke-dashoffset:0}}
 
 .co{padding-block:72px}
 .co h1{font-size:clamp(36px,5vw,60px)}
@@ -44,7 +65,9 @@
 .rates td:last-child{text-align:right;color:var(--fg-muted)}
 
 @media (max-width:700px){
-  .hm-offer{grid-template-columns:1fr;gap:12px}
+  .hm-card{--top:calc(85px + var(--i) * 52px);grid-template-columns:1fr;grid-template-rows:52px auto minmax(0,1fr);gap:0 0;padding:0 18px 18px;height:clamp(340px,100svh - 270px,470px)}
+  .hm-card span{margin-bottom:12px}
+  .hm-markets svg text{display:none}
   .hm-group>div,.co-leaders{grid-template-columns:1fr}
   .co-history li{grid-template-columns:1fr;gap:4px}
   .live-btn span{display:none}
