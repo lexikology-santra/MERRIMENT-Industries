@@ -136,3 +136,13 @@ body.has-film .st{margin-bottom:-100svh}
 body.has-film .st-box{--box:max(100vw,150svh)}
 body.has-film .hm-offers{padding-top:128px}
 @media (max-width:700px){body.has-film .st-box{--box:150vw}}
+
+/* Wide screens: the headline block fills the left side, centred on its height. */
+@media (min-width:701px){
+  :is(.st,.st-stills) .st-cap.st-hero,:is(.st,.st-stills) .st-still-hero .st-copy{top:50%;bottom:auto;translate:0 -50%;left:clamp(24px,5vw,96px);max-width:min(680px,44vw)}
+  .st-cap.st-hero h1,.st-still-hero h1{font-size:clamp(34px,min(4.8vw,9svh),84px);line-height:1.1}
+  .st-cap.st-hero p,.st-still-hero p{font-size:clamp(16px,1.35vw,22px);margin:20px 0 0;max-width:36ch}
+  .st-cap.st-hero .st-mission,.st-still-hero .st-mission{font-size:clamp(14px,1.1vw,18px);margin-top:18px}
+  .st-hero .st-cta,.st-still-hero .st-cta{margin-top:30px}
+  .st-hero .btn,.st-still-hero .btn{font-size:clamp(14px,1.05vw,17px);padding:12px 22px}
+}
